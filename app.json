@@ -2,10 +2,11 @@
   "expo": {
     "name": "hackathon-messenger",
     "slug": "hackathon-messenger",
+    "scheme": "thread-messenger",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -13,18 +14,71 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Thread Messenger needs camera access for video calls in the app.",
+        "NSMicrophoneUsageDescription": "Thread Messenger needs microphone access for voice and video calls."
+      },
+      "bundleIdentifier": "com.ismoil.793.hackathon-messenger",
+      "associatedDomains": [
+        "applinks:thread-messenger-ismoil.ngrok.io",
+        "applinks:messenger.getthread.com"
+      ]
     },
     "android": {
+      "package": "com.ismoil.hackathonmessenger",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": true,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "thread-messenger-ismoil.ngrok.io",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "messenger.getthread.com",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "eda529e6-11bd-4b26-adcd-5ef1f174b4b7"
+      }
+    },
+    "owner": "ismoil.793"
   }
 }
