@@ -1,10 +1,10 @@
-import * as Linking from 'expo-linking';
+import * as Linking from "expo-linking";
 
 /**
  * Default page when no path is provided in a custom-scheme link.
  * Change this if your WebView base URL changes.
  */
-export const DEFAULT_WEB_URL = 'https://thread-messenger-ismoil.ngrok.io';
+export const DEFAULT_WEB_URL = "https://thread-messenger-ismoil.ngrok.io";
 
 /**
  * Maps an incoming deep link to the URL the WebView should load.
@@ -14,7 +14,10 @@ export const DEFAULT_WEB_URL = 'https://thread-messenger-ismoil.ngrok.io';
  * - `thread-messenger://?url=<encoded https URL>` — opens that page.
  * - `thread-messenger:///path/to/page` — opens `${origin}/path/to/page` (note triple slash).
  */
-export function resolveIncomingLinkToWebUri(incoming: string, defaultBase: string): string {
+export function resolveIncomingLinkToWebUri(
+  incoming: string,
+  defaultBase: string,
+): string {
   const trimmed = incoming.trim();
   if (/^https?:\/\//i.test(trimmed)) {
     return trimmed;
@@ -22,11 +25,11 @@ export function resolveIncomingLinkToWebUri(incoming: string, defaultBase: strin
 
   try {
     const u = new URL(trimmed);
-    const nested = u.searchParams.get('url');
+    const nested = u.searchParams.get("url");
     if (nested && /^https?:\/\//i.test(nested)) {
       return nested;
     }
-    if (u.pathname && u.pathname !== '/') {
+    if (u.pathname && u.pathname !== "/") {
       const origin = new URL(defaultBase).origin;
       return `${origin}${u.pathname}${u.search}`;
     }
@@ -37,7 +40,7 @@ export function resolveIncomingLinkToWebUri(incoming: string, defaultBase: strin
   const parsed = Linking.parse(trimmed);
   if (parsed.path) {
     const origin = new URL(defaultBase).origin;
-    const p = parsed.path.startsWith('/') ? parsed.path : `/${parsed.path}`;
+    const p = parsed.path.startsWith("/") ? parsed.path : `/${parsed.path}`;
     return `${origin}${p}`;
   }
 

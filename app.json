@@ -17,10 +17,13 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "Thread Messenger needs camera access for video calls in the app.",
-        "NSMicrophoneUsageDescription": "Thread Messenger needs microphone access for voice and video calls."
+        "NSMicrophoneUsageDescription": "Thread Messenger needs microphone access for voice and video calls.",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "bundleIdentifier": "com.ismoil.793.hackathon-messenger",
       "associatedDomains": [
+        "applinks:thread-messenger-ismoil.ngrok.io",
+        "applinks:messenger.getthread.com",
         "applinks:thread-messenger-ismoil.ngrok.io",
         "applinks:messenger.getthread.com"
       ]
@@ -44,10 +47,7 @@
               "pathPrefix": "/"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         },
         {
           "action": "VIEW",
@@ -59,10 +59,7 @@
               "pathPrefix": "/"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
       "permissions": [
