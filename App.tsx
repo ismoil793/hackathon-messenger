@@ -13,7 +13,9 @@ import {
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, WebViewNavigation } from 'react-native-webview';
 
-import { DEFAULT_WEB_URL, resolveIncomingLinkToWebUri } from './linking';
+import { DEFAULT_WEB_URL, resolveIncomingLinkToWebUri } from './linking1';
+
+console.logo(1)
 
 /** Mobile Safari / Chrome UA so the site serves its mobile layout and features. */
 const MOBILE_USER_AGENT =
