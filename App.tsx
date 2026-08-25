@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import * as Linking from 'expo-linking';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState1 } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
